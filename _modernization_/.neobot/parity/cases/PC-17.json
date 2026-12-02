@@ -1,0 +1,16 @@
+{
+  "id": "PC-17",
+  "steps": [
+    {
+      "method": "POST",
+      "url": "http://localhost:5127/api/tasks",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "   Buy milk   ",
+        "priority": "Low"
+      }
+    }
+  ]
+}

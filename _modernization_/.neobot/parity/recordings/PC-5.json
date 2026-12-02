@@ -1,0 +1,142 @@
+{
+  "case": "PC-5",
+  "caseHash": "sha256:0850fadb64c2ca91941993ebf2c6cc8af27bad1a09d50967b02d537c831cd9cb",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks?search=%20%20",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:05:17 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:05:18.6561886Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:05:18.6562329Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Update the README",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:05:18.6562331Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks?search=%20%20",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:19:42 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:19:43.7767979Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:19:43.77684Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Update the README",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:19:43.7768402Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:05:17 GMT",
+      "new": "Wed, 02 Dec 2026 08:19:42 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[0].createdAt",
+      "old": "\"2026-12-02T08:05:18.6561886Z\"",
+      "new": "\"2026-12-02T08:19:43.7767979Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[1].createdAt",
+      "old": "\"2026-12-02T08:05:18.6562329Z\"",
+      "new": "\"2026-12-02T08:19:43.77684Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[2].createdAt",
+      "old": "\"2026-12-02T08:05:18.6562331Z\"",
+      "new": "\"2026-12-02T08:19:43.7768402Z\"",
+      "by": "NR-2",
+      "proposed": true
+    }
+  ]
+}

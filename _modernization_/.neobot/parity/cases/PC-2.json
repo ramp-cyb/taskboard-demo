@@ -1,0 +1,9 @@
+{
+  "id": "PC-2",
+  "steps": [
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/api/tasks?search=PREPARE"
+    }
+  ]
+}

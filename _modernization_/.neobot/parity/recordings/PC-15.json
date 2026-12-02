@@ -1,0 +1,182 @@
+{
+  "case": "PC-15",
+  "caseHash": "sha256:8a4efa83dae7aa8a19c8093c39cacc2706761759c397841b0ea27c8b8356f69f",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "title": "Write tests",
+                "priority": "High"
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:10:10 GMT",
+              "Location": "/api/tasks/4",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "id": 4,
+                "title": "Write tests",
+                "priority": "High",
+                "isDone": false,
+                "createdAt": "2026-12-02T08:10:11.0565486Z"
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks/4",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:10:10 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "id": 4,
+                "title": "Write tests",
+                "priority": "High",
+                "isDone": false,
+                "createdAt": "2026-12-02T08:10:11.0565486Z"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "title": "Write tests",
+                "priority": "High"
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:23:12 GMT",
+              "Location": "/api/tasks/4",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "id": 4,
+                "title": "Write tests",
+                "priority": "High",
+                "isDone": false,
+                "createdAt": "2026-12-02T08:23:13.4939403Z"
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks/4",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:23:12 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "id": 4,
+                "title": "Write tests",
+                "priority": "High",
+                "isDone": false,
+                "createdAt": "2026-12-02T08:23:13.4939403Z"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:10:10 GMT",
+      "new": "Wed, 02 Dec 2026 08:23:12 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $.createdAt",
+      "old": "\"2026-12-02T08:10:11.0565486Z\"",
+      "new": "\"2026-12-02T08:23:13.4939403Z\"",
+      "by": "NR-5",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:10:10 GMT",
+      "new": "Wed, 02 Dec 2026 08:23:12 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "body $.createdAt",
+      "old": "\"2026-12-02T08:10:11.0565486Z\"",
+      "new": "\"2026-12-02T08:23:13.4939403Z\"",
+      "by": "NR-5",
+      "proposed": true
+    }
+  ]
+}

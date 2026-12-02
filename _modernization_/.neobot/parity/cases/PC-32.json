@@ -1,0 +1,21 @@
+{
+  "id": "PC-32",
+  "steps": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:5127/api/tasks/1"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:5127/api/tasks/2"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:5127/api/tasks/3"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/api/tasks/export"
+    }
+  ]
+}

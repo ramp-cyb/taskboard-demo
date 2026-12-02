@@ -1,0 +1,204 @@
+{
+  "case": "PC-21",
+  "caseHash": "sha256:0c346a5c7c0c92c1e0d308ade04cdcd64a91fdba27d617bb8c0e4f23e05ff046",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "title": "Bad priority",
+                "priority": "Urgent"
+              }
+            }
+          },
+          "answer": {
+            "status": 400,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:12:25 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:12:25 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:12:26.4168357Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:12:26.4168813Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Update the README",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:12:26.4168815Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "title": "Bad priority",
+                "priority": "Urgent"
+              }
+            }
+          },
+          "answer": {
+            "status": 400,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:25:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:25:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:25:04.834687Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:25:04.8347309Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Update the README",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:25:04.8347312Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:12:25 GMT",
+      "new": "Wed, 02 Dec 2026 08:25:04 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:12:25 GMT",
+      "new": "Wed, 02 Dec 2026 08:25:04 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "body $[0].createdAt",
+      "old": "\"2026-12-02T08:12:26.4168357Z\"",
+      "new": "\"2026-12-02T08:25:04.834687Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "body $[1].createdAt",
+      "old": "\"2026-12-02T08:12:26.4168813Z\"",
+      "new": "\"2026-12-02T08:25:04.8347309Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "body $[2].createdAt",
+      "old": "\"2026-12-02T08:12:26.4168815Z\"",
+      "new": "\"2026-12-02T08:25:04.8347312Z\"",
+      "by": "NR-2",
+      "proposed": true
+    }
+  ]
+}

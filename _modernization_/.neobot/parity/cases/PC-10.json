@@ -1,0 +1,13 @@
+{
+  "id": "PC-10",
+  "steps": [
+    {
+      "method": "POST",
+      "url": "http://localhost:5127/api/tasks/1/toggle"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/api/tasks?status=active&search=re"
+    }
+  ]
+}

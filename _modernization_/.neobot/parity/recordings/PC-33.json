@@ -1,0 +1,96 @@
+{
+  "case": "PC-33",
+  "caseHash": "sha256:e958a56d4ec72610d6c522aea19e0bfb2811988ce2039c2ad844e4858b5ccebb",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Type": "text/html",
+              "Date": "Wed, 02 Dec 2026 08:16:22 GMT",
+              "ETag": "\"1dd8231bdc81ac0\"",
+              "Last-Modified": "Wed, 02 Dec 2026 07:50:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "text",
+              "text": "<!doctype html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"utf-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n  <title>TaskBoard</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <main>\r\n    <header>\r\n      <h1>TaskBoard</h1>\r\n      <span id=\"remaining\"></span>\r\n    </header>\r\n\r\n    <form id=\"add-form\">\r\n      <input id=\"title\" placeholder=\"What needs doing?\" autocomplete=\"off\">\r\n      <select id=\"priority\">\r\n        <option value=\"Low\">Low</option>\r\n        <option value=\"Medium\" selected>Medium</option>\r\n        <option value=\"High\">High</option>\r\n      </select>\r\n      <button type=\"submit\">Add</button>\r\n    </form>\r\n\r\n    <input id=\"search\" type=\"search\" placeholder=\"Search tasks\">\r\n    <a id=\"export-link\" href=\"/api/tasks/export\" download=\"tasks.csv\">Export</a>\r\n\r\n    <div id=\"filter-tabs\" class=\"tabs\">\r\n      <button type=\"button\" class=\"tab active\" data-status=\"\">All</button>\r\n      <button type=\"button\" class=\"tab\" data-status=\"active\">Active</button>\r\n      <button type=\"button\" class=\"tab\" data-status=\"completed\">Completed</button>\r\n    </div>\r\n\r\n    <ul id=\"tasks\"></ul>\r\n  </main>\r\n  <script src=\"app.js\"></script>\r\n</body>\r\n</html>\r\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Type": "text/html",
+              "Date": "Wed, 02 Dec 2026 08:29:13 GMT",
+              "ETag": "\"1dd8231bdc81ac0\"",
+              "Last-Modified": "Wed, 02 Dec 2026 07:50:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "text",
+              "text": "<!doctype html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"utf-8\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n  <title>TaskBoard</title>\r\n  <link rel=\"stylesheet\" href=\"styles.css\">\r\n</head>\r\n<body>\r\n  <main>\r\n    <header>\r\n      <h1>TaskBoard</h1>\r\n      <span id=\"remaining\"></span>\r\n    </header>\r\n\r\n    <form id=\"add-form\">\r\n      <input id=\"title\" placeholder=\"What needs doing?\" autocomplete=\"off\">\r\n      <select id=\"priority\">\r\n        <option value=\"Low\">Low</option>\r\n        <option value=\"Medium\" selected>Medium</option>\r\n        <option value=\"High\">High</option>\r\n      </select>\r\n      <button type=\"submit\">Add</button>\r\n    </form>\r\n\r\n    <input id=\"search\" type=\"search\" placeholder=\"Search tasks\">\r\n    <a id=\"export-link\" href=\"/api/tasks/export\" download=\"tasks.csv\">Export</a>\r\n\r\n    <div id=\"filter-tabs\" class=\"tabs\">\r\n      <button type=\"button\" class=\"tab active\" data-status=\"\">All</button>\r\n      <button type=\"button\" class=\"tab\" data-status=\"active\">Active</button>\r\n      <button type=\"button\" class=\"tab\" data-status=\"completed\">Completed</button>\r\n    </div>\r\n\r\n    <ul id=\"tasks\"></ul>\r\n  </main>\r\n  <script src=\"app.js\"></script>\r\n</body>\r\n</html>\r\n"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:16:22 GMT",
+      "new": "Wed, 02 Dec 2026 08:29:13 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "header ETag",
+      "old": "\"1dd8231bdc81ac0\"",
+      "new": "\"1dd8231bdc81ac0\"",
+      "by": "NR-3",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "header Last-Modified",
+      "old": "Wed, 02 Dec 2026 07:50:04 GMT",
+      "new": "Wed, 02 Dec 2026 07:50:04 GMT",
+      "by": "NR-4",
+      "proposed": true
+    }
+  ]
+}
