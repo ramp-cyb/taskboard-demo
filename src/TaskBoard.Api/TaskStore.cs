@@ -25,6 +25,7 @@ public sealed class TaskStore
         Add(new NewTask("Update the README", Priority.Low));
     }
 
+    public IReadOnlyList<TaskItem> List(string? search, string? sort = null)
     public IReadOnlyList<TaskItem> List(string? search, string? status = null)
     {
         lock (_lock)
@@ -34,6 +35,16 @@ public sealed class TaskStore
             {
                 result = result.Where(t => t.Title.Contains(search, StringComparison.OrdinalIgnoreCase));
             }
+
+            if (string.Equals(sort?.Trim(), "priority", StringComparison.OrdinalIgnoreCase))
+            {
+                return result
+                    .OrderByDescending(t => t.Priority)
+                    .ThenByDescending(t => t.Id)
+                    .ToList();
+            }
+
+            return result.OrderByDescending(t => t.Id).ToList();
             if (string.Equals(status, "active", StringComparison.OrdinalIgnoreCase))
             {
                 result = result.Where(t => !t.IsDone);

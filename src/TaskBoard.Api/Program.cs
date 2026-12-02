@@ -10,6 +10,7 @@ app.UseStaticFiles();
 
 var tasks = app.MapGroup("/api/tasks");
 
+tasks.MapGet("/", (TaskStore store, string? search, string? sort) => Results.Ok(store.List(search, sort)));
 tasks.MapGet("/", (TaskStore store, string? search, string? status) => Results.Ok(store.List(search, status)));
 
 tasks.MapGet("/{id:int}", (TaskStore store, int id) =>

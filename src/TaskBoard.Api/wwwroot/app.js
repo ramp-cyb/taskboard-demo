@@ -5,6 +5,12 @@ let currentStatus = '';
 
 async function load() {
   const search = document.getElementById('search').value;
+  const sort = document.getElementById('sort').value;
+  const params = new URLSearchParams();
+  if (search) params.set('search', search);
+  if (sort === 'priority') params.set('sort', 'priority');
+  const query = params.toString();
+  const response = await fetch('/api/tasks' + (query ? '?' + query : ''));
   const params = new URLSearchParams({ search });
   if (currentStatus) params.set('status', currentStatus);
   const response = await fetch('/api/tasks?' + params.toString());
@@ -62,6 +68,7 @@ document.getElementById('add-form').addEventListener('submit', async event => {
 });
 
 document.getElementById('search').addEventListener('input', load);
+document.getElementById('sort').addEventListener('change', load);
 
 tabs.forEach(tab => {
   tab.addEventListener('click', () => {
