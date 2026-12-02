@@ -1,0 +1,24 @@
+{
+  "id": "PC-11",
+  "steps": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:5127/api/tasks/3"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:5127/api/tasks",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Water the plants",
+        "priority": "Low"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/api/tasks"
+    }
+  ]
+}

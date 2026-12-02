@@ -1,0 +1,106 @@
+{
+  "case": "PC-16",
+  "caseHash": "sha256:cdf2c9193e53ff207071fb377aa6591ef2d870d46574c1246b417cc2a20064cf",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "title": "No priority given"
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:10:35 GMT",
+              "Location": "/api/tasks/4",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "id": 4,
+                "title": "No priority given",
+                "priority": "Medium",
+                "isDone": false,
+                "createdAt": "2026-12-02T08:10:35.7093604Z"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "title": "No priority given"
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:23:35 GMT",
+              "Location": "/api/tasks/4",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "id": 4,
+                "title": "No priority given",
+                "priority": "Medium",
+                "isDone": false,
+                "createdAt": "2026-12-02T08:23:36.2958199Z"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:10:35 GMT",
+      "new": "Wed, 02 Dec 2026 08:23:35 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $.createdAt",
+      "old": "\"2026-12-02T08:10:35.7093604Z\"",
+      "new": "\"2026-12-02T08:23:36.2958199Z\"",
+      "by": "NR-5",
+      "proposed": true
+    }
+  ]
+}

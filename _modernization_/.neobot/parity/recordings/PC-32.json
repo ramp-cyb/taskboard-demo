@@ -1,0 +1,226 @@
+{
+  "case": "PC-32",
+  "caseHash": "sha256:9df0a33e5f363281be0515deccde878966fbdb94fe195bc53ed89ed98804c218",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/1",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 204,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:16:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/2",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 204,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:16:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/3",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 204,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:16:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 4,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks/export",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Disposition": "attachment; filename=tasks.csv; filename*=UTF-8''tasks.csv",
+              "Content-Type": "text/csv; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:16:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "text",
+              "text": "Id,Title,Priority,Done,Created\r\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/1",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 204,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:28:54 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/2",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 204,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:28:54 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/3",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 204,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:28:54 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 4,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks/export",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Disposition": "attachment; filename=tasks.csv; filename*=UTF-8''tasks.csv",
+              "Content-Type": "text/csv; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:28:54 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "text",
+              "text": "Id,Title,Priority,Done,Created\r\n"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:16:04 GMT",
+      "new": "Wed, 02 Dec 2026 08:28:54 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:16:04 GMT",
+      "new": "Wed, 02 Dec 2026 08:28:54 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 3,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:16:04 GMT",
+      "new": "Wed, 02 Dec 2026 08:28:54 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 4,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:16:04 GMT",
+      "new": "Wed, 02 Dec 2026 08:28:54 GMT",
+      "by": "NR-1",
+      "proposed": true
+    }
+  ]
+}

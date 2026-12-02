@@ -1,0 +1,96 @@
+{
+  "case": "PC-35",
+  "caseHash": "sha256:41a0df4d74024cc59f85b95f1b79db4af90a2a8f94c41ec8e674afb593933fee",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/styles.css",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Type": "text/css",
+              "Date": "Wed, 02 Dec 2026 08:17:13 GMT",
+              "ETag": "\"1dd8231bdc81852\"",
+              "Last-Modified": "Wed, 02 Dec 2026 07:50:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "text",
+              "text": "body {\r\n  margin: 0;\r\n  font-family: system-ui, sans-serif;\r\n  background: #f4f5f7;\r\n  color: #1f2328;\r\n}\r\n\r\nmain {\r\n  max-width: 640px;\r\n  margin: 40px auto;\r\n  padding: 0 16px;\r\n}\r\n\r\nheader {\r\n  display: flex;\r\n  align-items: baseline;\r\n  justify-content: space-between;\r\n}\r\n\r\n#remaining {\r\n  color: #656d76;\r\n}\r\n\r\nform, #search {\r\n  display: flex;\r\n  gap: 8px;\r\n  margin-bottom: 12px;\r\n}\r\n\r\n.tabs {\r\n  display: flex;\r\n  gap: 8px;\r\n  margin-bottom: 12px;\r\n}\r\n\r\n.tab {\r\n  background: white;\r\n  color: #656d76;\r\n  border: 1px solid #d0d7de;\r\n  cursor: pointer;\r\n}\r\n\r\n.tab.active {\r\n  background: #1f6feb;\r\n  color: white;\r\n  border-color: #1f6feb;\r\n}\r\n\r\ninput, select, button {\r\n  font: inherit;\r\n  padding: 8px;\r\n  border: 1px solid #d0d7de;\r\n  border-radius: 6px;\r\n}\r\n\r\n#title, #search {\r\n  flex: 1;\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n}\r\n\r\nbutton {\r\n  background: #1f6feb;\r\n  color: white;\r\n  border: none;\r\n  cursor: pointer;\r\n}\r\n\r\nul {\r\n  list-style: none;\r\n  padding: 0;\r\n}\r\n\r\nli {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  background: white;\r\n  border: 1px solid #d0d7de;\r\n  border-radius: 6px;\r\n  padding: 10px;\r\n  margin-bottom: 6px;\r\n}\r\n\r\nli .title {\r\n  flex: 1;\r\n}\r\n\r\nli.done .title {\r\n  text-decoration: line-through;\r\n  color: #8c959f;\r\n}\r\n\r\n.priority {\r\n  font-size: 12px;\r\n  padding: 2px 8px;\r\n  border-radius: 10px;\r\n}\r\n\r\n.priority.high { background: #ffebe9; color: #cf222e; }\r\n.priority.medium { background: #fff8c5; color: #9a6700; }\r\n.priority.low { background: #ddf4ff; color: #0969da; }\r\n\r\nbutton.delete {\r\n  background: none;\r\n  color: #8c959f;\r\n  padding: 4px 8px;\r\n}\r\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/styles.css",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Type": "text/css",
+              "Date": "Wed, 02 Dec 2026 08:29:51 GMT",
+              "ETag": "\"1dd8231bdc81852\"",
+              "Last-Modified": "Wed, 02 Dec 2026 07:50:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "text",
+              "text": "body {\r\n  margin: 0;\r\n  font-family: system-ui, sans-serif;\r\n  background: #f4f5f7;\r\n  color: #1f2328;\r\n}\r\n\r\nmain {\r\n  max-width: 640px;\r\n  margin: 40px auto;\r\n  padding: 0 16px;\r\n}\r\n\r\nheader {\r\n  display: flex;\r\n  align-items: baseline;\r\n  justify-content: space-between;\r\n}\r\n\r\n#remaining {\r\n  color: #656d76;\r\n}\r\n\r\nform, #search {\r\n  display: flex;\r\n  gap: 8px;\r\n  margin-bottom: 12px;\r\n}\r\n\r\n.tabs {\r\n  display: flex;\r\n  gap: 8px;\r\n  margin-bottom: 12px;\r\n}\r\n\r\n.tab {\r\n  background: white;\r\n  color: #656d76;\r\n  border: 1px solid #d0d7de;\r\n  cursor: pointer;\r\n}\r\n\r\n.tab.active {\r\n  background: #1f6feb;\r\n  color: white;\r\n  border-color: #1f6feb;\r\n}\r\n\r\ninput, select, button {\r\n  font: inherit;\r\n  padding: 8px;\r\n  border: 1px solid #d0d7de;\r\n  border-radius: 6px;\r\n}\r\n\r\n#title, #search {\r\n  flex: 1;\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n}\r\n\r\nbutton {\r\n  background: #1f6feb;\r\n  color: white;\r\n  border: none;\r\n  cursor: pointer;\r\n}\r\n\r\nul {\r\n  list-style: none;\r\n  padding: 0;\r\n}\r\n\r\nli {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  background: white;\r\n  border: 1px solid #d0d7de;\r\n  border-radius: 6px;\r\n  padding: 10px;\r\n  margin-bottom: 6px;\r\n}\r\n\r\nli .title {\r\n  flex: 1;\r\n}\r\n\r\nli.done .title {\r\n  text-decoration: line-through;\r\n  color: #8c959f;\r\n}\r\n\r\n.priority {\r\n  font-size: 12px;\r\n  padding: 2px 8px;\r\n  border-radius: 10px;\r\n}\r\n\r\n.priority.high { background: #ffebe9; color: #cf222e; }\r\n.priority.medium { background: #fff8c5; color: #9a6700; }\r\n.priority.low { background: #ddf4ff; color: #0969da; }\r\n\r\nbutton.delete {\r\n  background: none;\r\n  color: #8c959f;\r\n  padding: 4px 8px;\r\n}\r\n"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:17:13 GMT",
+      "new": "Wed, 02 Dec 2026 08:29:51 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "header ETag",
+      "old": "\"1dd8231bdc81852\"",
+      "new": "\"1dd8231bdc81852\"",
+      "by": "NR-3",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "header Last-Modified",
+      "old": "Wed, 02 Dec 2026 07:50:04 GMT",
+      "new": "Wed, 02 Dec 2026 07:50:04 GMT",
+      "by": "NR-4",
+      "proposed": true
+    }
+  ]
+}

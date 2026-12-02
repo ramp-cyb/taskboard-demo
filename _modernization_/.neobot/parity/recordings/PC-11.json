@@ -1,0 +1,280 @@
+{
+  "case": "PC-11",
+  "caseHash": "sha256:565b0c5bf390f19dffbc0eaf8d497bfcd15ac5c8d253ba3cbaec48409235bb43",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/3",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 204,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:08:13 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "title": "Water the plants",
+                "priority": "Low"
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:08:13 GMT",
+              "Location": "/api/tasks/4",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "id": 4,
+                "title": "Water the plants",
+                "priority": "Low",
+                "isDone": false,
+                "createdAt": "2026-12-02T08:08:14.042235Z"
+              }
+            }
+          }
+        },
+        {
+          "step": 3,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:08:13 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:08:13.6102481Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:08:13.610309Z"
+                },
+                {
+                  "id": 4,
+                  "title": "Water the plants",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:08:14.042235Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/3",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 204,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:21:52 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "title": "Water the plants",
+                "priority": "Low"
+              }
+            }
+          },
+          "answer": {
+            "status": 201,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:21:52 GMT",
+              "Location": "/api/tasks/4",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": {
+                "id": 4,
+                "title": "Water the plants",
+                "priority": "Low",
+                "isDone": false,
+                "createdAt": "2026-12-02T08:21:52.7914503Z"
+              }
+            }
+          }
+        },
+        {
+          "step": 3,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:21:52 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:21:52.6273946Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:21:52.6274381Z"
+                },
+                {
+                  "id": 4,
+                  "title": "Water the plants",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:21:52.7914503Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:08:13 GMT",
+      "new": "Wed, 02 Dec 2026 08:21:52 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:08:13 GMT",
+      "new": "Wed, 02 Dec 2026 08:21:52 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 2,
+      "where": "body $.createdAt",
+      "old": "\"2026-12-02T08:08:14.042235Z\"",
+      "new": "\"2026-12-02T08:21:52.7914503Z\"",
+      "by": "NR-5",
+      "proposed": true
+    },
+    {
+      "step": 3,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:08:13 GMT",
+      "new": "Wed, 02 Dec 2026 08:21:52 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 3,
+      "where": "body $[0].createdAt",
+      "old": "\"2026-12-02T08:08:13.6102481Z\"",
+      "new": "\"2026-12-02T08:21:52.6273946Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 3,
+      "where": "body $[1].createdAt",
+      "old": "\"2026-12-02T08:08:13.610309Z\"",
+      "new": "\"2026-12-02T08:21:52.6274381Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 3,
+      "where": "body $[2].createdAt",
+      "old": "\"2026-12-02T08:08:14.042235Z\"",
+      "new": "\"2026-12-02T08:21:52.7914503Z\"",
+      "by": "NR-2",
+      "proposed": true
+    }
+  ]
+}

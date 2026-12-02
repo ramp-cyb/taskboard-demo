@@ -1,0 +1,13 @@
+{
+  "id": "PC-29",
+  "steps": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:5127/api/tasks/2"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/api/tasks/2"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "PC-6",
+  "steps": [
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/api/tasks?status=completed"
+    }
+  ]
+}

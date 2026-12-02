@@ -1,0 +1,20 @@
+{
+  "id": "PC-21",
+  "steps": [
+    {
+      "method": "POST",
+      "url": "http://localhost:5127/api/tasks",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Bad priority",
+        "priority": "Urgent"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/api/tasks"
+    }
+  ]
+}

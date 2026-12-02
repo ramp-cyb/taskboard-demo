@@ -1,0 +1,142 @@
+{
+  "case": "PC-4",
+  "caseHash": "sha256:0c16724b6b03ee0252ac28b96ecc4a77a9690265c8102799684a38ef9f47ba55",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks?search=",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:04:49 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:04:50.377073Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:04:50.3771147Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Update the README",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:04:50.3771148Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks?search=",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:19:22 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:19:23.2543425Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:19:23.254384Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Update the README",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:19:23.2543843Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:04:49 GMT",
+      "new": "Wed, 02 Dec 2026 08:19:22 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[0].createdAt",
+      "old": "\"2026-12-02T08:04:50.377073Z\"",
+      "new": "\"2026-12-02T08:19:23.2543425Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[1].createdAt",
+      "old": "\"2026-12-02T08:04:50.3771147Z\"",
+      "new": "\"2026-12-02T08:19:23.254384Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[2].createdAt",
+      "old": "\"2026-12-02T08:04:50.3771148Z\"",
+      "new": "\"2026-12-02T08:19:23.2543843Z\"",
+      "by": "NR-2",
+      "proposed": true
+    }
+  ]
+}

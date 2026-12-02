@@ -1,0 +1,142 @@
+{
+  "case": "PC-1",
+  "caseHash": "sha256:6f0e01d358c0a1e1e618c9f532350c6dcee75c45fc92c78d7ae81602c61e8fb9",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:03:30 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:03:30.0997333Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:03:30.0998931Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Update the README",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:03:30.0998934Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/api/tasks",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json; charset=utf-8",
+              "Date": "Wed, 02 Dec 2026 08:18:16 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "json",
+              "json": [
+                {
+                  "id": 1,
+                  "title": "Prepare the client demo",
+                  "priority": "High",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:18:16.8282165Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Review open pull requests",
+                  "priority": "Medium",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:18:16.8282594Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Update the README",
+                  "priority": "Low",
+                  "isDone": false,
+                  "createdAt": "2026-12-02T08:18:16.8282596Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:03:30 GMT",
+      "new": "Wed, 02 Dec 2026 08:18:16 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[0].createdAt",
+      "old": "\"2026-12-02T08:03:30.0997333Z\"",
+      "new": "\"2026-12-02T08:18:16.8282165Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[1].createdAt",
+      "old": "\"2026-12-02T08:03:30.0998931Z\"",
+      "new": "\"2026-12-02T08:18:16.8282594Z\"",
+      "by": "NR-2",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "body $[2].createdAt",
+      "old": "\"2026-12-02T08:03:30.0998934Z\"",
+      "new": "\"2026-12-02T08:18:16.8282596Z\"",
+      "by": "NR-2",
+      "proposed": true
+    }
+  ]
+}
