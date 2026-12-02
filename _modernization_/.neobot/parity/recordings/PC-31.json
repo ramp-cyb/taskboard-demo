@@ -1,0 +1,70 @@
+{
+  "case": "PC-31",
+  "caseHash": "sha256:7458ce042ae775e041925877231e33acd2057017016bf994a675313f3ab7f69f",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/abc",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 404,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:15:46 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:5127/api/tasks/abc",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 404,
+            "headers": {
+              "Date": "Wed, 02 Dec 2026 08:28:36 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "empty"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:15:46 GMT",
+      "new": "Wed, 02 Dec 2026 08:28:36 GMT",
+      "by": "NR-1",
+      "proposed": true
+    }
+  ]
+}

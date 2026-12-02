@@ -1,0 +1,9 @@
+{
+  "id": "PC-34",
+  "steps": [
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/app.js"
+    }
+  ]
+}

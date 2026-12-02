@@ -26,6 +26,7 @@ public sealed class TaskStore
     }
 
     public IReadOnlyList<TaskItem> List(string? search, string? sort = null)
+    public IReadOnlyList<TaskItem> List(string? search, string? status = null)
     {
         lock (_lock)
         {
@@ -44,6 +45,15 @@ public sealed class TaskStore
             }
 
             return result.OrderByDescending(t => t.Id).ToList();
+            if (string.Equals(status, "active", StringComparison.OrdinalIgnoreCase))
+            {
+                result = result.Where(t => !t.IsDone);
+            }
+            else if (string.Equals(status, "completed", StringComparison.OrdinalIgnoreCase))
+            {
+                result = result.Where(t => t.IsDone);
+            }
+            return result.OrderBy(t => t.Id).ToList();
         }
     }
 

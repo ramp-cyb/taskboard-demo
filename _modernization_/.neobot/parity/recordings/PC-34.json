@@ -1,0 +1,96 @@
+{
+  "case": "PC-34",
+  "caseHash": "sha256:7a459e050931f9c09938411962d532044549bf347060a0fdc6111c8d92897dda",
+  "oldCommit": "ea57d425cc574f59a4f646e81191a69070fd032a",
+  "oldSystemCommit": "cf478843cfc7bf576f9de6374d5bcfae365a06c4",
+  "reproduced": true,
+  "passes": [
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/app.js",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Type": "text/javascript",
+              "Date": "Wed, 02 Dec 2026 08:16:48 GMT",
+              "ETag": "\"1dd8231bdc81788\"",
+              "Last-Modified": "Wed, 02 Dec 2026 07:50:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "text",
+              "text": "const list = document.getElementById('tasks');\r\nconst remaining = document.getElementById('remaining');\r\nconst tabs = document.querySelectorAll('#filter-tabs .tab');\r\nlet currentStatus = '';\r\n\r\nasync function load() {\r\n  const search = document.getElementById('search').value;\r\n  const params = new URLSearchParams({ search });\r\n  if (currentStatus) params.set('status', currentStatus);\r\n  const response = await fetch('/api/tasks?' + params.toString());\r\n  const tasks = await response.json();\r\n  render(tasks);\r\n  remaining.textContent = tasks.filter(t => !t.isDone).length + ' remaining';\r\n}\r\n\r\nfunction render(tasks) {\r\n  list.innerHTML = '';\r\n  for (const task of tasks) {\r\n    const item = document.createElement('li');\r\n    item.className = task.isDone ? 'done' : '';\r\n\r\n    const box = document.createElement('input');\r\n    box.type = 'checkbox';\r\n    box.checked = task.isDone;\r\n    box.addEventListener('change', async () => {\r\n      await fetch(`/api/tasks/${task.id}/toggle`, { method: 'POST' });\r\n      item.classList.toggle('done');\r\n    });\r\n\r\n    const title = document.createElement('span');\r\n    title.className = 'title';\r\n    title.textContent = task.title;\r\n\r\n    const priority = document.createElement('span');\r\n    priority.className = 'priority ' + task.priority.toLowerCase();\r\n    priority.textContent = task.priority;\r\n\r\n    const remove = document.createElement('button');\r\n    remove.className = 'delete';\r\n    remove.textContent = '✕';\r\n    remove.title = 'Delete';\r\n    remove.addEventListener('click', async () => {\r\n      await fetch(`/api/tasks/${task.id}`, { method: 'DELETE' });\r\n      load();\r\n    });\r\n\r\n    item.append(box, title, priority, remove);\r\n    list.append(item);\r\n  }\r\n}\r\n\r\ndocument.getElementById('add-form').addEventListener('submit', async event => {\r\n  event.preventDefault();\r\n  const title = document.getElementById('title');\r\n  await fetch('/api/tasks', {\r\n    method: 'POST',\r\n    headers: { 'Content-Type': 'application/json' },\r\n    body: JSON.stringify({ title: title.value, priority: document.getElementById('priority').value })\r\n  });\r\n  title.value = '';\r\n  load();\r\n});\r\n\r\ndocument.getElementById('search').addEventListener('input', load);\r\n\r\ntabs.forEach(tab => {\r\n  tab.addEventListener('click', () => {\r\n    tabs.forEach(t => t.classList.remove('active'));\r\n    tab.classList.add('active');\r\n    currentStatus = tab.dataset.status;\r\n    load();\r\n  });\r\n});\r\n\r\nload();\r\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "step": 1,
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5127/app.js",
+            "headers": {},
+            "body": {
+              "kind": "empty"
+            }
+          },
+          "answer": {
+            "status": 200,
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Type": "text/javascript",
+              "Date": "Wed, 02 Dec 2026 08:29:32 GMT",
+              "ETag": "\"1dd8231bdc81788\"",
+              "Last-Modified": "Wed, 02 Dec 2026 07:50:04 GMT",
+              "Server": "Kestrel"
+            },
+            "body": {
+              "kind": "text",
+              "text": "const list = document.getElementById('tasks');\r\nconst remaining = document.getElementById('remaining');\r\nconst tabs = document.querySelectorAll('#filter-tabs .tab');\r\nlet currentStatus = '';\r\n\r\nasync function load() {\r\n  const search = document.getElementById('search').value;\r\n  const params = new URLSearchParams({ search });\r\n  if (currentStatus) params.set('status', currentStatus);\r\n  const response = await fetch('/api/tasks?' + params.toString());\r\n  const tasks = await response.json();\r\n  render(tasks);\r\n  remaining.textContent = tasks.filter(t => !t.isDone).length + ' remaining';\r\n}\r\n\r\nfunction render(tasks) {\r\n  list.innerHTML = '';\r\n  for (const task of tasks) {\r\n    const item = document.createElement('li');\r\n    item.className = task.isDone ? 'done' : '';\r\n\r\n    const box = document.createElement('input');\r\n    box.type = 'checkbox';\r\n    box.checked = task.isDone;\r\n    box.addEventListener('change', async () => {\r\n      await fetch(`/api/tasks/${task.id}/toggle`, { method: 'POST' });\r\n      item.classList.toggle('done');\r\n    });\r\n\r\n    const title = document.createElement('span');\r\n    title.className = 'title';\r\n    title.textContent = task.title;\r\n\r\n    const priority = document.createElement('span');\r\n    priority.className = 'priority ' + task.priority.toLowerCase();\r\n    priority.textContent = task.priority;\r\n\r\n    const remove = document.createElement('button');\r\n    remove.className = 'delete';\r\n    remove.textContent = '✕';\r\n    remove.title = 'Delete';\r\n    remove.addEventListener('click', async () => {\r\n      await fetch(`/api/tasks/${task.id}`, { method: 'DELETE' });\r\n      load();\r\n    });\r\n\r\n    item.append(box, title, priority, remove);\r\n    list.append(item);\r\n  }\r\n}\r\n\r\ndocument.getElementById('add-form').addEventListener('submit', async event => {\r\n  event.preventDefault();\r\n  const title = document.getElementById('title');\r\n  await fetch('/api/tasks', {\r\n    method: 'POST',\r\n    headers: { 'Content-Type': 'application/json' },\r\n    body: JSON.stringify({ title: title.value, priority: document.getElementById('priority').value })\r\n  });\r\n  title.value = '';\r\n  load();\r\n});\r\n\r\ndocument.getElementById('search').addEventListener('input', load);\r\n\r\ntabs.forEach(tab => {\r\n  tab.addEventListener('click', () => {\r\n    tabs.forEach(t => t.classList.remove('active'));\r\n    tab.classList.add('active');\r\n    currentStatus = tab.dataset.status;\r\n    load();\r\n  });\r\n});\r\n\r\nload();\r\n"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "differences": [],
+  "hidden": [
+    {
+      "step": 1,
+      "where": "header Date",
+      "old": "Wed, 02 Dec 2026 08:16:48 GMT",
+      "new": "Wed, 02 Dec 2026 08:29:32 GMT",
+      "by": "NR-1",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "header ETag",
+      "old": "\"1dd8231bdc81788\"",
+      "new": "\"1dd8231bdc81788\"",
+      "by": "NR-3",
+      "proposed": true
+    },
+    {
+      "step": 1,
+      "where": "header Last-Modified",
+      "old": "Wed, 02 Dec 2026 07:50:04 GMT",
+      "new": "Wed, 02 Dec 2026 07:50:04 GMT",
+      "by": "NR-4",
+      "proposed": true
+    }
+  ]
+}

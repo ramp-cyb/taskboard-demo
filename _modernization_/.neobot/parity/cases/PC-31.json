@@ -1,0 +1,9 @@
+{
+  "id": "PC-31",
+  "steps": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:5127/api/tasks/abc"
+    }
+  ]
+}

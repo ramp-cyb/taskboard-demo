@@ -1,0 +1,81 @@
+{
+  "rules": [
+    {
+      "id": "NR-1",
+      "appliesTo": "all",
+      "where": "header Date",
+      "rule": "matches",
+      "pattern": "(Mon|Tue|Wed|Thu|Fri|Sat|Sun), [0-9]{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT",
+      "approved": true
+    },
+    {
+      "id": "NR-2",
+      "appliesTo": [
+        "PC-1",
+        "PC-2",
+        "PC-4",
+        "PC-5",
+        "PC-7",
+        "PC-8",
+        "PC-9",
+        "PC-10",
+        "PC-11",
+        "PC-21"
+      ],
+      "where": "body $[*].createdAt",
+      "rule": "matches",
+      "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,7})?Z",
+      "approved": true
+    },
+    {
+      "id": "NR-3",
+      "appliesTo": [
+        "PC-33",
+        "PC-34",
+        "PC-35",
+        "PC-36"
+      ],
+      "where": "header ETag",
+      "rule": "matches",
+      "pattern": "\"[0-9a-f]+\"",
+      "approved": true
+    },
+    {
+      "id": "NR-4",
+      "appliesTo": [
+        "PC-33",
+        "PC-34",
+        "PC-35",
+        "PC-36"
+      ],
+      "where": "header Last-Modified",
+      "rule": "matches",
+      "pattern": "(Mon|Tue|Wed|Thu|Fri|Sat|Sun), [0-9]{2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT",
+      "approved": true
+    },
+    {
+      "id": "NR-5",
+      "appliesTo": [
+        "PC-7",
+        "PC-8",
+        "PC-9",
+        "PC-10",
+        "PC-11",
+        "PC-12",
+        "PC-15",
+        "PC-16",
+        "PC-17",
+        "PC-18",
+        "PC-19",
+        "PC-20",
+        "PC-24",
+        "PC-26",
+        "PC-27"
+      ],
+      "where": "body $.createdAt",
+      "rule": "matches",
+      "pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,7})?Z",
+      "approved": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "PC-23",
+  "steps": [
+    {
+      "method": "POST",
+      "url": "http://localhost:5127/api/tasks",
+      "headers": {
+        "Content-Type": "text/plain"
+      },
+      "text": "Plain text task"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "PC-15",
+  "steps": [
+    {
+      "method": "POST",
+      "url": "http://localhost:5127/api/tasks",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Write tests",
+        "priority": "High"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/api/tasks/{{1.body.id}}"
+    }
+  ]
+}

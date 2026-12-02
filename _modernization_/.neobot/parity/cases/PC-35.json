@@ -1,0 +1,9 @@
+{
+  "id": "PC-35",
+  "steps": [
+    {
+      "method": "GET",
+      "url": "http://localhost:5127/styles.css"
+    }
+  ]
+}

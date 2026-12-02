@@ -1,0 +1,2 @@
+# The page files must be served byte for byte as the old system serves them (CRLF line ends).
+wwwroot/** -text
